@@ -1,18 +1,26 @@
 import "./index.css";
-import { Composition } from "remotion";
-import { MyComposition } from "./Composition";
+import { Composition, Folder } from "remotion";
+import { projects } from "./projects";
+
+interface CompositionConfig {
+  id: string;
+  component: React.ComponentType;
+  durationInFrames: number;
+  fps: number;
+  width: number;
+  height: number;
+}
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="MyComp"
-        component={MyComposition}
-        durationInFrames={60}
-        fps={30}
-        width={1280}
-        height={720}
-      />
+      {Object.entries(projects).map(([projectName, compositions]) => (
+        <Folder key={projectName} name={projectName}>
+          {Object.values(compositions).map((comp) => (
+            <Composition key={comp.id} {...(comp as CompositionConfig)} />
+          ))}
+        </Folder>
+      ))}
     </>
   );
 };
